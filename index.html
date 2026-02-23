@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahsan Ali | Modern WordPress Developer</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Personal portfolio of Ahsan Ali, a WordPress Developer specializing in custom themes, Elementor, WooCommerce, and frontend technologies.">
+    <meta name="keywords"
+        content="Portfolio, Ahsan Ali, WordPress Developer, Elementor, WooCommerce, PHP, MySQL, Tailwind CSS">
+
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS (CDN for simple modern setup) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            purple: '#8b5cf6',
+                            blue: '#3b82f6',
+                            cyan: '#0ea5e9'
+                        },
+                        dark: {
+                            bg: '#0f172a',
+                            surface: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for animations and glassmorphism -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body
+    class="bg-gray-50 text-gray-900 dark:bg-dark-bg dark:text-gray-100 transition-colors duration-300 relative overflow-x-hidden">
+
+    <!-- Gradient Background Elements -->
+    <div
+        class="gradient-blob blob-1 absolute top-0 left-0 w-96 h-96 rounded-full mix-blend-multiply dark:mix-blend-screen opacity-70">
+    </div>
+    <div
+        class="gradient-blob blob-2 absolute top-0 right-0 w-96 h-96 rounded-full mix-blend-multiply dark:mix-blend-screen opacity-70">
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass dark:border-gray-800 transition-all duration-300 py-4 px-6 sm:px-12 flex justify-between items-center"
+        id="navbar">
+        <a href="#" class="text-2xl font-bold tracking-tighter">
+            <span class="text-gradient">Ahsan</span><span class="dark:text-white">Ali</span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex space-x-8 items-center">
+            <a href="#about" class="hover:text-brand-purple transition-colors font-medium">About</a>
+            <a href="#skills" class="hover:text-brand-purple transition-colors font-medium">Skills</a>
+            <a href="#projects" class="hover:text-brand-purple transition-colors font-medium">Projects</a>
+            <a href="#contact" class="hover:text-brand-purple transition-colors font-medium">Contact</a>
+
+            <!-- Dark Mode Toggle -->
+            <button id="theme-toggle"
+                class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors focus:outline-none"
+                aria-label="Toggle Dark Mode">
+                <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden flex items-center space-x-4">
+            <button id="mobile-theme-toggle"
+                class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+                aria-label="Toggle Dark Mode">
+                <i id="mobile-theme-icon" class="fa-solid fa-moon text-lg"></i>
+            </button>
+            <button id="mobile-menu-btn" class="text-2xl focus:outline-none" aria-label="Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-white/95 dark:bg-dark-bg/95 backdrop-blur-md z-40 transform translate-x-full transition-transform duration-300 flex flex-col justify-center items-center space-y-8 text-2xl font-semibold">
+        <button id="close-menu-btn" class="absolute top-6 right-6 text-3xl p-2" aria-label="Close Menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <a href="#hero" class="mobile-link text-gray-800 dark:text-gray-200 hover:text-brand-purple">Home</a>
+        <a href="#about" class="mobile-link text-gray-800 dark:text-gray-200 hover:text-brand-purple">About</a>
+        <a href="#skills" class="mobile-link text-gray-800 dark:text-gray-200 hover:text-brand-purple">Skills</a>
+        <a href="#projects" class="mobile-link text-gray-800 dark:text-gray-200 hover:text-brand-purple">Projects</a>
+        <a href="#contact" class="mobile-link text-gray-800 dark:text-gray-200 hover:text-brand-purple">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center pt-20 px-6 w-full relative">
+        <div class="max-w-4xl mx-auto text-center z-10">
+            <div
+                class="inline-block mb-4 px-4 py-1.5 rounded-full glass border border-gray-200 dark:border-gray-700 text-sm font-medium animate-bounce">
+                🚀 Available for freelance projects
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                Building modern, high-converting <span class="block mt-2 text-gradient">WordPress websites.</span>
+            </h1>
+            <p
+                class="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Hi, I'm Ahsan Ali, an expert WordPress Developer specializing in Elementor, WooCommerce, and
+                high-performance custom frontends using Tailwind CSS, HTML, and JS.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="#projects"
+                    class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-brand-purple to-brand-blue text-white font-semibold hover-lift shadow-lg hover:shadow-brand-purple/50">
+                    View My Work
+                </a>
+                <a href="#contact"
+                    class="w-full sm:w-auto px-8 py-3.5 rounded-full glass border border-gray-300 dark:border-gray-600 font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors hover-lift">
+                    Let's Talk
+                </a>
+            </div>
+
+            <!-- Social Links -->
+            <div class="mt-12 flex justify-center space-x-6">
+                <a href="#"
+                    class="text-gray-500 hover:text-gray-900 dark:hover:text-white text-2xl transition-colors hover:-translate-y-1 transform duration-200"><i
+                        class="fa-brands fa-github"></i></a>
+                <a href="#"
+                    class="text-gray-500 hover:text-brand-blue text-2xl transition-colors hover:-translate-y-1 transform duration-200"><i
+                        class="fa-brands fa-linkedin"></i></a>
+                <a href="#"
+                    class="text-gray-500 hover:text-brand-cyan text-2xl transition-colors hover:-translate-y-1 transform duration-200"><i
+                        class="fa-brands fa-twitter"></i></a>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <a href="#about"
+            class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-gray-400 hover:text-brand-purple animate-bounce">
+            <i class="fa-solid fa-arrow-down text-xl"></i>
+        </a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about"
+        class="py-24 px-6 bg-white dark:bg-dark-surface/50 relative z-10 transition-colors duration-300 border-y border-gray-100 dark:border-gray-800">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">About <span class="text-brand-purple">Me</span>
+            </h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative group hover-lift hidden md:block">
+                    <!-- Placeholder for portrait/visual -->
+                    <div
+                        class="aspect-square rounded-2xl overflow-hidden shadow-2xl relative z-10 bg-gradient-to-br from-brand-purple/20 to-brand-blue/20 flex items-center justify-center border border-white/10 glass">
+                        <i
+                            class="fa-brands fa-wordpress text-8xl text-brand-purple/50 opacity-50 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-brand-purple to-brand-blue rounded-2xl blur-xl opacity-30 group-hover:opacity-60 transition-opacity duration-500 z-0 transform translate-x-4 translate-y-4">
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4 text-gray-800 dark:text-gray-200">WordPress Alchemist</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+                        I am a full-stack WordPress developer passionate about transforming designs intopixel-perfect,
+                        blazingly fast websites. My expertise ranges from building complex e-commerce platforms with
+                        WooCommerce to visually stunning business sites using Elementor.
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
+                        Beyond basic themes, I bring deep knowledge of core web technologies—HTML, CSS, JavaScript, PHP,
+                        and modern tools like Tailwind CSS and MySQL. This ensures the solutions I deliver aren't just
+                        templates, but fully customized architectures tailored to your business needs.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="glass p-4 rounded-xl border border-gray-100 dark:border-gray-700">
+                            <h4 class="text-brand-purple font-bold text-3xl mb-1">5+</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Years Exp.</p>
+                        </div>
+                        <div class="glass p-4 rounded-xl border border-gray-100 dark:border-gray-700">
+                            <h4 class="text-brand-blue font-bold text-3xl mb-1">100+</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Websites Built</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 px-6 relative z-10">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">My <span class="text-brand-blue">Arsenal</span></h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto">The technologies, platforms, and
+                languages I use to bring ideas to life on the web.</p>
+
+            <div class="flex flex-wrap justify-center gap-4">
+                <!-- Skill Pills -->
+                <div
+                    class="px-6 py-3 rounded-full glass border border-gray-200 dark:border-gray-700 flex items-center space-x-2 hover:border-[#21759b] hover:text-[#21759b] dark:hover:text-[#21759b] transition-all hover-lift cursor-default shadow-sm">
+                    <i class="fa-brands fa-wordpress"></i>
+                    <span class="font-semibold">WordPress</span>
+                </div>
+                <div
+                    class="px-6 py-3 rounded-full glass border border-gray-200 dark:border-gray-700 flex items-center space-x-2 hover:border-[#963870] hover:text-[#963870] dark:hover:text-[#963870] transition-all hover-lift cursor-default shadow-sm">
+                    <i class="fa-solid fa-cart-shopping text-[#963870]"></i>
+                    <span class="font-semibold">WooCommerce</span>
+                </div>
+                <div
+                    class="px-6 py-3 rounded-full glass border border-gray-200 dark:border-gray-700 flex items-center space-x-2 hover:border-[#92003B] hover:text-[#92003B] dark:hover:text-[#92003B] transition-all hover-lift cursor-default shadow-sm">
+                    <i class="fa-solid fa-pen-nib text-[#92003B]"></i>
+                    <span class="font-semibold">Elementor</span>
+                </div>
+                <div
+                    class="px-6 py-3 rounded-full glass border border-gray-200 dark:border-gray-700 flex items-center space-x-2 hover:border-[#777BB4] hover:text-[#777BB4] dark:hover:text-[#777BB4] transition-all hover-lift cursor-default shadow-sm">
+                    <i class="fa-brands fa-php text-[#777BB4]"></i>
+                    <span class="font-semibold">PHP</span>
+                </div>
+                <div
+                    class="px-6 py-3 rounded-full glass border border-gray-200 dark:border-gray-700 flex items-center space-x-2 hover:border-[#4479A1] hover:text-[#4479A1] dark:hover:text-[#4479A1] transition-all hover-lift cursor-default shadow-sm">
+                    <i class="fa-solid fa-database text-[#4479A1]"></i>
+                    <span class="font-semibold">MySQL</span>
+                </div>
+                <div
+                    class="px-6 py-3 rounded-full glass border border-gray-200 dark:border-gray-700 flex items-center space-x-2 hover:border-[#E34F26] hover:text-[#E34F26] dark:hover:text-[#E34F26] transition-all hover-lift cursor-default shadow-sm">
+                    <i class="fa-brands fa-html5 text-[#E34F26]"></i>
+                    <span class="font-semibold">HTML5</span>
+                </div>
+                <div
+                    class="px-6 py-3 rounded-full glass border border-gray-200 dark:border-gray-700 flex items-center space-x-2 hover:border-[#1572B6] hover:text-[#1572B6] dark:hover:text-[#1572B6] transition-all hover-lift cursor-default shadow-sm">
+                    <i class="fa-brands fa-css3-alt text-[#1572B6]"></i>
+                    <span class="font-semibold">CSS3</span>
+                </div>
+                <div
+                    class="px-6 py-3 rounded-full glass border border-gray-200 dark:border-gray-700 flex items-center space-x-2 hover:border-[#F7DF1E] hover:text-[#b8a614] dark:hover:text-[#F7DF1E] transition-all hover-lift cursor-default shadow-sm">
+                    <i class="fa-brands fa-js"></i>
+                    <span class="font-semibold">JavaScript</span>
+                </div>
+                <div
+                    class="px-6 py-3 rounded-full glass border border-gray-200 dark:border-gray-700 flex items-center space-x-2 hover:border-[#38B2AC] hover:text-[#38B2AC] dark:hover:text-[#38B2AC] transition-all hover-lift cursor-default shadow-sm">
+                    <svg class="w-4 h-4 text-[#38B2AC]" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z" />
+                    </svg>
+                    <span class="font-semibold">Tailwind CSS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid Section -->
+    <section id="projects"
+        class="py-24 px-6 bg-white dark:bg-dark-surface/50 relative z-10 transition-colors duration-300 border-y border-gray-100 dark:border-gray-800">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Featured <span class="text-brand-cyan">Work</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-400 max-w-xl">A selection of high-performing WordPress and
+                        WooCommerce projects that drive business growth.</p>
+                </div>
+                <button
+                    class="mt-4 md:mt-0 text-brand-purple hover:text-brand-blue font-semibold transition-colors group">
+                    View All Projects <i
+                        class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Project Card 1 -->
+                <div
+                    class="group glass rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 hover-lift flex flex-col h-full bg-white dark:bg-dark-surface">
+                    <div class="h-48 overflow-hidden relative bg-gray-200 dark:bg-gray-800">
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-purple/20 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="E-Commerce Store"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                            loading="lazy">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex gap-2 mb-3">
+                            <span
+                                class="text-[10px] font-bold uppercase tracking-wider px-2 py-1 bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded">WooCommerce</span>
+                            <span
+                                class="text-[10px] font-bold uppercase tracking-wider px-2 py-1 bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded">Elementor</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-brand-purple transition-colors">Premium
+                            Fashion E-Commerce</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 flex-grow">A high-conversion online
+                            store built with WooCommerce, featuring a fast, customized checkout, personalized product
+                            pages, and Stripe integration.</p>
+                        <div
+                            class="flex justify-between items-center mt-auto w-full pt-4 border-t border-gray-100 dark:border-gray-800">
+                            <a href="#"
+                                class="text-sm font-semibold hover:text-brand-purple transition-colors flex items-center gap-1">
+                                <i class="fa-brands fa-github text-lg"></i> Plugins
+                            </a>
+                            <a href="#"
+                                class="text-sm font-semibold hover:text-brand-blue transition-colors flex items-center gap-1">
+                                Live Store <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div
+                    class="group glass rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 hover-lift flex flex-col h-full bg-white dark:bg-dark-surface">
+                    <div class="h-48 overflow-hidden relative bg-gray-200 dark:bg-gray-800">
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-blue/20 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Corporate Website"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                            loading="lazy">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex gap-2 mb-3">
+                            <span
+                                class="text-[10px] font-bold uppercase tracking-wider px-2 py-1 bg-[#21759b]/10 text-[#21759b] rounded">WordPress
+                                Core</span>
+                            <span
+                                class="text-[10px] font-bold uppercase tracking-wider px-2 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded">Tailwind
+                                CSS</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-brand-blue transition-colors">Corporate Legal
+                            Agency</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 flex-grow">A custom-built, highly
+                            optimized WordPress theme designed specifically for a law firm. Integrates custom post types
+                            and dynamic ACF fields.</p>
+                        <div
+                            class="flex justify-between items-center mt-auto w-full pt-4 border-t border-gray-100 dark:border-gray-800">
+                            <a href="#"
+                                class="text-sm font-semibold hover:text-brand-purple transition-colors flex items-center gap-1">
+                                <i class="fa-brands fa-github text-lg"></i> Custom Theme
+                            </a>
+                            <a href="#"
+                                class="text-sm font-semibold hover:text-brand-blue transition-colors flex items-center gap-1">
+                                Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div
+                    class="group glass rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 hover-lift flex flex-col h-full bg-white dark:bg-dark-surface">
+                    <div class="h-48 overflow-hidden relative bg-gray-200 dark:bg-gray-800">
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-cyan/20 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Tech Blog"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                            loading="lazy">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex gap-2 mb-3">
+                            <span
+                                class="text-[10px] font-bold uppercase tracking-wider px-2 py-1 bg-[#4479A1]/10 text-[#4479A1] rounded">PHP/MySQL</span>
+                            <span
+                                class="text-[10px] font-bold uppercase tracking-wider px-2 py-1 bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 rounded">JS/AJAX</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-brand-cyan transition-colors">Tech News
+                            Portal</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 flex-grow">A modern, scalable news
+                            portal handling thousands of visitors. Optimized caching, infinite scroll powered by AJAX,
+                            and advanced SEO setup.</p>
+                        <div
+                            class="flex justify-between items-center mt-auto w-full pt-4 border-t border-gray-100 dark:border-gray-800">
+                            <a href="#"
+                                class="text-sm font-semibold hover:text-brand-purple transition-colors flex items-center gap-1">
+                                <i class="fa-regular fa-folder-open text-lg"></i> Case Study
+                            </a>
+                            <a href="#"
+                                class="text-sm font-semibold hover:text-brand-blue transition-colors flex items-center gap-1">
+                                Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact" class="py-24 px-6 relative z-10">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Let's <span class="text-gradient">Connect</span></h2>
+                <p class="text-gray-600 dark:text-gray-400">Have a WordPress project in mind or need custom development?
+                    Drop me a message.</p>
+            </div>
+
+            <div
+                class="glass p-8 md:p-12 rounded-3xl shadow-xl border border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-dark-surface/70 relative overflow-hidden">
+                <!-- Decorative element inside card -->
+                <div class="absolute -top-24 -right-24 w-48 h-48 bg-brand-purple/20 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-brand-blue/20 rounded-full blur-2xl"></div>
+
+                <form class="relative z-10 flex flex-col gap-6"
+                    onsubmit="event.preventDefault(); alert('Message feature ready to connect to backend!');">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="flex flex-col gap-2">
+                            <label for="name"
+                                class="text-sm font-semibold text-gray-700 dark:text-gray-300">Name</label>
+                            <input type="text" id="name" required
+                                class="w-full bg-gray-50 dark:bg-dark-bg border border-gray-200 dark:border-gray-600 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-purple focus:border-transparent transition-all"
+                                placeholder="John Doe">
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="email"
+                                class="text-sm font-semibold text-gray-700 dark:text-gray-300">Email</label>
+                            <input type="email" id="email" required
+                                class="w-full bg-gray-50 dark:bg-dark-bg border border-gray-200 dark:border-gray-600 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition-all"
+                                placeholder="john@example.com">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label for="message" class="text-sm font-semibold text-gray-700 dark:text-gray-300">Project
+                            Details</label>
+                        <textarea id="message" rows="5" required
+                            class="w-full bg-gray-50 dark:bg-dark-bg border border-gray-200 dark:border-gray-600 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-transparent transition-all resize-none"
+                            placeholder="Tell me about your WordPress needs..."></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="self-end w-full md:w-auto px-10 py-4 rounded-xl bg-gradient-to-r from-brand-purple to-brand-blue text-white font-bold tracking-wide hover-lift shadow-lg shadow-brand-blue/30 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-purple dark:focus:ring-offset-dark-surface">
+                        Send Message <i class="fa-solid fa-paper-plane ml-2"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-dark-bg relative z-10">
+        <div
+            class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500 dark:text-gray-400">
+            <p>&copy; 2026 Ahsan Ali. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-brand-purple transition-colors">Twitter</a>
+                <a href="#" class="hover:text-brand-blue transition-colors">LinkedIn</a>
+                <a href="#" class="hover:text-gray-900 dark:hover:text-white transition-colors">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // DOM Elements
+        const themeToggles = document.querySelectorAll('#theme-toggle, #mobile-theme-toggle');
+        const themeIcons = document.querySelectorAll('#theme-icon, #mobile-theme-icon');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const navbar = document.getElementById('navbar');
+
+        // Theme Setup
+        const applyTheme = (isDark) => {
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+                themeIcons.forEach(icon => {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                });
+            } else {
+                document.documentElement.classList.remove('dark');
+                themeIcons.forEach(icon => {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                });
+            }
+        };
+
+        // Initialize theme based on preference or localStorage
+        let darkMode = localStorage.getItem('theme') === 'dark' ||
+            (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+        applyTheme(darkMode);
+
+        // Theme Toggle Event
+        themeToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                darkMode = !darkMode;
+                localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+                applyTheme(darkMode);
+            });
+        });
+
+        // Mobile Menu Toggles
+        const toggleMobileMenu = () => {
+            mobileMenu.classList.toggle('translate-x-full');
+            document.body.classList.toggle('overflow-hidden'); // Prevent scrolling when menu open
+        };
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        closeMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('translate-x-full')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // Navbar scrolled state (glassmorphism enhancement)
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('py-4', 'py-3');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.replace('py-3', 'py-4');
+            }
+        });
+    </script>
+</body>
+
+</html>
